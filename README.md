@@ -12,7 +12,7 @@ All 17 pages are generated from source templates and editorial content. The publ
 - `src/build.py` — reusable page layouts, navigation, metadata, search index and sitemap.
 - `assets/site.css` and `assets/site.js` — visual system and interactive features.
 - `assets/images/` — responsive WebP versions of the Wix site's original image files.
-- `assets/fonts/` — locally served Instrument Serif and DM Sans, with their SIL Open Font Licenses.
+- `assets/fonts/` — locally served Gloock, Bodoni Moda, Bricolage Grotesque and Caveat, with their SIL Open Font Licenses.
 
 Build and preview with Python 3.9 or newer, without any third-party dependencies:
 
