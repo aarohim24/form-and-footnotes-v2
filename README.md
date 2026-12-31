@@ -2,7 +2,7 @@
 
 A second, independent version of the Form and Footnotes journal, published at https://aarohim24.github.io/form-and-footnotes-v2/.
 
-The original migration remains available at https://aarohim24.github.io/form-and-footnotes/.
+The original migration remains available at https://aarohim24.github.io/ishita/.
 
 ## Editing and previewing
 
