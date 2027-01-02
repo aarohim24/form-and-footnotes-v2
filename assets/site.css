@@ -428,6 +428,32 @@ dialog::backdrop { background: #211714a8; backdrop-filter: blur(4px); }
   .gallery-stage { grid-template-columns: 33px 1fr 33px; gap: 4px; }
   .gallery-stage button { width: 33px; height: 40px; }
 }
+/* Short motions echo the pacing of turning a page or setting down a print. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: editorial-arrive 520ms cubic-bezier(.22, .65, .3, 1) both; }
+  .hero-art { animation: editorial-arrive 640ms cubic-bezier(.22, .65, .3, 1) 65ms both; }
+  .hero-copy:focus-within { animation: none; }
+  .study-panel[role="tabpanel"]:not([hidden]) > * {
+    animation: editorial-arrive 320ms cubic-bezier(.22, .65, .3, 1) both;
+  }
+  .gallery-dialog[open], .search-dialog[open] {
+    animation: editorial-arrive 230ms ease-out both;
+  }
+  .gallery-dialog[open]::backdrop, .search-dialog[open]::backdrop {
+    animation: editorial-backdrop 200ms ease-out both;
+  }
+}
+
+@keyframes editorial-arrive {
+  from { opacity: .65; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes editorial-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }

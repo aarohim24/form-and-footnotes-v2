@@ -1,6 +1,35 @@
 'use strict';
 document.documentElement.classList.add('js');
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+  document.getAnimations()
+    .filter(animation => animation.id.startsWith('editorial-'))
+    .forEach(animation => animation.cancel());
+});
+
+// Bring selected work into view once. Images are fully visible by default.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const work = document.querySelectorAll(
+    '.image-card img, .visual-card img, .feature-card figure, .station-figure, .unfinished-grid figure, .translation-grid figure, .feature-figure, .fragment-photo',
+  );
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (reducedMotion.matches) return;
+      entry.target.animate(
+        [{ opacity: 0.58, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+        { id: 'editorial-reveal', duration: 500, easing: 'cubic-bezier(.22, .65, .3, 1)' },
+      );
+    });
+  }, { threshold: 0.15 });
+  work.forEach(element => {
+    if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+  });
+}
+
 // Responsive navigation. The normal links remain visible if JavaScript is unavailable.
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#site-nav');
@@ -83,6 +112,17 @@ function displayImage(index) {
   gallery.querySelector('#gallery-title').textContent = item.dataset.title;
   gallery.querySelector('#gallery-description').textContent = item.dataset.description;
   gallery.querySelector('#gallery-counter').textContent = `${currentImage + 1} / ${galleryItems.length}`;
+  if (gallery.open && !reducedMotion.matches) {
+    picture.decode().then(() => {
+      if (!gallery.open || picture.src !== item.href || reducedMotion.matches) return;
+      picture.getAnimations()
+        .filter(animation => animation.id === 'editorial-gallery')
+        .forEach(animation => animation.cancel());
+      picture.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+        id: 'editorial-gallery', duration: 220, easing: 'ease-out',
+      });
+    }).catch(() => { /* An interrupted load keeps the browser's normal image behavior. */ });
+  }
 }
 if (gallery) {
   galleryItems.forEach((item, index) => item.addEventListener('click', event => {
