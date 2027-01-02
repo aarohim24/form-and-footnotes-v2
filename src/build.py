@@ -1,4 +1,5 @@
 """Build every journal route as a standalone, accessible HTML document."""
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import json
@@ -7,6 +8,10 @@ from content import *
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = 'https://aarohim24.github.io/form-and-footnotes-v2/'
 IMAGES = json.loads((ROOT / 'src/images.json').read_text())
+ASSET_VERSIONS = {
+    name: sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]
+    for name in ('site.css', 'site.js')
+}
 SEARCH = []
 
 
@@ -75,7 +80,7 @@ def page(route, name, description, contents, *, article=False):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#f8f0e5">
 <link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{top_image}"><meta property="og:type" content="{'article' if article else 'website'}">
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="{prefix}assets/fonts/gloock-0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{prefix}assets/fonts/bricolage-grotesque-0.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{prefix}assets/site.css"><script src="{prefix}assets/search-index.js" defer></script><script src="{prefix}assets/site.js" defer></script></head>
+<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="{prefix}assets/fonts/gloock-0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{prefix}assets/fonts/bricolage-grotesque-0.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSIONS['site.css']}"><script src="{prefix}assets/search-index.js" defer></script><script src="{prefix}assets/site.js?v={ASSET_VERSIONS['site.js']}" defer></script></head>
 <body id="top" data-root="{prefix}"><a href="#main" class="skip-link">Skip to content</a>{header(route)}
 <main id="main" class="shell" {'data-reading-progress' if article else ''}>{contents}</main>{footer(route)}
 <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Search the journal</h2><button type="button" class="close-button" data-close-dialog aria-label="Close search">×</button></div><label class="visually-hidden" for="search-query">Search writing, fragments, images and pages</label><input id="search-query" type="search" placeholder="Try ‘light’ or ‘architecture’" autocomplete="off"><p class="search-status" role="status" aria-live="polite"></p><ul id="search-results" class="search-results"></ul></dialog>

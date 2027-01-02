@@ -20,14 +20,12 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(entry.target);
       if (reducedMotion.matches) return;
       entry.target.animate(
-        [{ opacity: 0.58, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
-        { id: 'editorial-reveal', duration: 500, easing: 'cubic-bezier(.22, .65, .3, 1)' },
+        [{ opacity: 0.28, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
+        { id: 'editorial-reveal', duration: 720, easing: 'cubic-bezier(.22, .65, .3, 1)' },
       );
     });
   }, { threshold: 0.15 });
-  work.forEach(element => {
-    if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
-  });
+  work.forEach(element => observer.observe(element));
 }
 
 // Responsive navigation. The normal links remain visible if JavaScript is unavailable.
@@ -118,8 +116,8 @@ function displayImage(index) {
       picture.getAnimations()
         .filter(animation => animation.id === 'editorial-gallery')
         .forEach(animation => animation.cancel());
-      picture.animate([{ opacity: 0.45 }, { opacity: 1 }], {
-        id: 'editorial-gallery', duration: 220, easing: 'ease-out',
+      picture.animate([{ opacity: 0.3 }, { opacity: 1 }], {
+        id: 'editorial-gallery', duration: 320, easing: 'ease-out',
       });
     }).catch(() => { /* An interrupted load keeps the browser's normal image behavior. */ });
   }

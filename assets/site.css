@@ -430,11 +430,18 @@ dialog::backdrop { background: #211714a8; backdrop-filter: blur(4px); }
 }
 /* Short motions echo the pacing of turning a page or setting down a print. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: editorial-arrive 520ms cubic-bezier(.22, .65, .3, 1) both; }
-  .hero-art { animation: editorial-arrive 640ms cubic-bezier(.22, .65, .3, 1) 65ms both; }
-  .hero-copy:focus-within { animation: none; }
+  .hero-figure img { animation: editorial-print 950ms cubic-bezier(.22, .65, .3, 1) both; }
+  .hero h1 > *, .hero-deck, .hero-actions, .hero-note {
+    animation: editorial-reveal-text 680ms cubic-bezier(.22, .65, .3, 1) both;
+  }
+  .hero h1 > span { animation-delay: 90ms; }
+  .hero h1 > em { animation-delay: 210ms; }
+  .hero-deck { animation-delay: 300ms; }
+  .hero-actions { animation-delay: 380ms; }
+  .hero-note { animation-delay: 490ms; }
+  .hero-actions:focus-within { animation: none; }
   .study-panel[role="tabpanel"]:not([hidden]) > * {
-    animation: editorial-arrive 320ms cubic-bezier(.22, .65, .3, 1) both;
+    animation: editorial-reveal-text 400ms cubic-bezier(.22, .65, .3, 1) both;
   }
   .gallery-dialog[open], .search-dialog[open] {
     animation: editorial-arrive 230ms ease-out both;
@@ -442,6 +449,16 @@ dialog::backdrop { background: #211714a8; backdrop-filter: blur(4px); }
   .gallery-dialog[open]::backdrop, .search-dialog[open]::backdrop {
     animation: editorial-backdrop 200ms ease-out both;
   }
+}
+
+@keyframes editorial-print {
+  from { opacity: .7; clip-path: inset(0 0 18% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes editorial-reveal-text {
+  from { opacity: .18; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes editorial-arrive {
